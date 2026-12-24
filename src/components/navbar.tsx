@@ -20,8 +20,7 @@ export const Navbar = () => {
 
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [isIndicatorActive, setIsIndicatorActive] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isNavVisible, setIsNavVisible] = useState(false);
+  const lastScrollY = useRef(0);
 
   const { y: currentScrollY } = useWindowScroll();
 
@@ -36,27 +35,20 @@ export const Navbar = () => {
   }, [isAudioPlaying]);
 
   useEffect(() => {
-    if (currentScrollY === 0) {
-      setIsNavVisible(true);
-      navContainerRef.current?.classList.remove("floating-nav");
-    } else if (currentScrollY > lastScrollY) {
-      setIsNavVisible(false);
-      navContainerRef.current?.classList.add("floating-nav");
-    } else if (currentScrollY < lastScrollY) {
-      setIsNavVisible(true);
-      navContainerRef.current?.classList.add("floating-nav");
-    }
+    const nav = navContainerRef.current;
+    const lastY = lastScrollY.current;
+    lastScrollY.current = currentScrollY;
 
-    setLastScrollY(currentScrollY);
-  }, [currentScrollY, lastScrollY]);
+    const scrollingDown = currentScrollY > lastY;
+    if (currentScrollY !== 0 && currentScrollY === lastY) return;
 
-  useEffect(() => {
-    gsap.to(navContainerRef.current, {
-      y: isNavVisible ? 0 : -100,
-      opacity: isNavVisible ? 1 : 0,
+    nav?.classList.toggle("floating-nav", currentScrollY !== 0);
+    gsap.to(nav, {
+      y: scrollingDown ? -100 : 0,
+      opacity: scrollingDown ? 0 : 1,
       duration: 0.2,
     });
-  }, [isNavVisible]);
+  }, [currentScrollY]);
 
   return (
     <header

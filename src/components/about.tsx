@@ -5,15 +5,15 @@ import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type DiscordUser = {
+interface DiscordUser {
   id: string;
   username: string;
   avatar: string | null;
-};
+}
 
-type LanyardData = {
+interface LanyardData {
   discord_user: DiscordUser;
-};
+}
 
 export const About = () => {
   const [discordData, setDiscordData] = useState<LanyardData | null>(null);
@@ -83,14 +83,14 @@ export const About = () => {
     const fetchData = async () => {
       try {
         const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
-        const json = await res.json();
-        setDiscordData(json.data);
+        const json = (await res.json()) as { data?: LanyardData };
+        setDiscordData(json.data ?? null);
       } catch (err) {
         console.error("Lanyard error:", err);
       }
     };
-    fetchData();
-    const interval = setInterval(fetchData, 30000);
+    void fetchData();
+    const interval = setInterval(() => void fetchData(), 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -98,7 +98,7 @@ export const About = () => {
     ? `https://cdn.discordapp.com/avatars/${discordData.discord_user.id}/${discordData.discord_user.avatar}.png?size=512`
     : "https://cdn.discordapp.com/embed/avatars/0.png";
 
-  const username = discordData?.discord_user?.username || "Loading...";
+  const username = discordData?.discord_user?.username ?? "Loading...";
 
   useGSAP(() => {
 

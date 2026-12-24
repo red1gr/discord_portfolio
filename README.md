@@ -6,8 +6,7 @@
 [![GITHUB LICENSE](https://img.shields.io/github/license/red1gr/discord_portfolio?style=for-the-badge)](LICENSE)
 
 
-[LIVE DEMO](https://red1gr.dev/) <!-- TODO: ADD LIVE DEMO LINK IF DEPLOYED --> |
-[DOCUMENTATION](https://docs.example.com) <!-- TODO: ADD DOCUMENTATION LINK IF AVAILABLE -->
+[LIVE DEMO](https://red1gr.dev/)
 
 
 
